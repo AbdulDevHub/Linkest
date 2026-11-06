@@ -84,6 +84,16 @@ button#copy-btn {
     justify-content: center;
 }
 
+/* Drag-and-drop: number buttons are drag handles */
+.index-btn {
+    cursor: grab;
+}
+
+html.dragging,
+html.dragging * {
+    cursor: grabbing !important;
+}
+
 .index-btn.selected {
     background: var(--primary-color);
     color: var(--primary-dark);

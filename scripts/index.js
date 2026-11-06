@@ -86,6 +86,7 @@ function attachEventHandlers() {
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", handleIndexButtonClick)
+    btn.addEventListener("pointerdown", handleDragStart)
   })
 
   items.forEach((li) => {
@@ -158,6 +159,168 @@ function getSelectedIndices() {
   return Array.from(elements.list.querySelectorAll("li.selected"))
     .map((li) => parseInt(li.dataset.index))
 }
+
+// ============ Drag-and-Drop Reordering ============
+// Drag by the index button. Rows move live in the DOM (no extra styling);
+// the new order is saved and re-rendered on drop. Esc cancels.
+const DRAG_THRESHOLD = 4
+const AUTOSCROLL_EDGE = 30
+let drag = null
+let suppressNextClick = false
+
+function handleDragStart(e) {
+  if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey) return
+
+  drag = {
+    btn: this,
+    li: this.closest("li"),
+    pointerId: e.pointerId,
+    startY: e.clientY,
+    active: false,
+    moving: [],
+    originalOrder: []
+  }
+
+  // Listen on window: moving the row in the DOM drops pointer capture on the button
+  window.addEventListener("pointermove", handleDragMove)
+  window.addEventListener("pointerup", handleDragEnd)
+  window.addEventListener("pointercancel", cancelDrag)
+}
+
+function beginDrag() {
+  const items = Array.from(elements.list.querySelectorAll("li"))
+  drag.active = true
+  drag.originalOrder = items
+  drag.moving = drag.li.classList.contains("selected")
+    ? items.filter((li) => li.classList.contains("selected"))
+    : [drag.li]
+  // Stop text selection while dragging
+  document.getSelection().removeAllRanges()
+  document.documentElement.classList.add("dragging")
+  drag.scrollFrame = requestAnimationFrame(autoScrollLoop)
+}
+
+function handleDragMove(e) {
+  if (!drag || e.pointerId !== drag.pointerId) return
+
+  if (!drag.active) {
+    if (Math.abs(e.clientY - drag.startY) < DRAG_THRESHOLD) return
+    beginDrag()
+  }
+
+  e.preventDefault()
+  drag.lastY = e.clientY
+  placeMovingRows()
+}
+
+// Keeps scrolling while the cursor rests near the popup's top/bottom edge
+function autoScrollLoop() {
+  if (!drag || !drag.active) return
+  const y = drag.lastY
+  const step = y < AUTOSCROLL_EDGE ? -10 : y > window.innerHeight - AUTOSCROLL_EDGE ? 10 : 0
+  if (step) {
+    window.scrollBy(0, step)
+    placeMovingRows()
+  }
+  drag.scrollFrame = requestAnimationFrame(autoScrollLoop)
+}
+
+function placeMovingRows() {
+  const y = drag.lastY
+
+  // Insert the moving block before the first stationary row whose midpoint is below the cursor
+  const stationary = Array.from(elements.list.querySelectorAll("li"))
+    .filter((li) => !drag.moving.includes(li))
+  const before = stationary.find((li) => {
+    const rect = li.getBoundingClientRect()
+    return y < rect.top + rect.height / 2
+  }) || null
+
+  // Skip DOM work if the block is already in place
+  const lastMoving = drag.moving[drag.moving.length - 1]
+  const contiguous = drag.moving.every((li, i) => i === 0 || drag.moving[i - 1].nextElementSibling === li)
+  if (contiguous && lastMoving.nextElementSibling === before) return
+
+  drag.moving.forEach((li) => elements.list.insertBefore(li, before))
+}
+
+function handleDragEnd(e) {
+  if (!drag || e.pointerId !== drag.pointerId) return
+
+  const wasActive = drag.active
+  const draggedLi = drag.li
+  const newOrder = Array.from(elements.list.querySelectorAll("li"))
+  const changed = wasActive && newOrder.some((li, i) => li !== drag.originalOrder[i])
+  endDrag()
+
+  if (!wasActive) return // plain click: let the click handler toggle selection
+
+  suppressClickAfterDrag()
+  if (!changed) return
+
+  // Rebuild data from the new DOM order (data-index still holds each row's old position)
+  const oldIndices = newOrder.map((li) => parseInt(li.dataset.index))
+  const selectedOld = new Set(getSelectedIndices())
+  const draggedOld = parseInt(draggedLi.dataset.index)
+  const toNewIndex = (oldIndex) => oldIndices.indexOf(oldIndex) + 1
+
+  myLeads = oldIndices.map((i) => myLeads[i - 1])
+  storage.set(myLeads)
+  render(myLeads)
+
+  // Keep every selected row (moved or not) selected in its new spot
+  const items = elements.list.querySelectorAll("li")
+  oldIndices.forEach((oldIndex, newPos) => {
+    if (selectedOld.has(oldIndex)) {
+      items[newPos].classList.add("selected")
+      items[newPos].querySelector(".index-btn").classList.add("selected")
+    }
+  })
+
+  if (selectedOld.has(draggedOld)) lastSelectedIndex = toNewIndex(draggedOld)
+  else if (lastSelectedIndex !== null) lastSelectedIndex = toNewIndex(lastSelectedIndex)
+}
+
+function cancelDrag() {
+  if (!drag) return
+  if (drag.active) {
+    drag.originalOrder.forEach((li) => elements.list.appendChild(li))
+    // Esc cancels before the button is released; swallow the click that release causes
+    window.addEventListener("pointerup", suppressClickAfterDrag, { once: true })
+  }
+  endDrag()
+}
+
+function endDrag() {
+  cancelAnimationFrame(drag.scrollFrame)
+  document.documentElement.classList.remove("dragging")
+  window.removeEventListener("pointermove", handleDragMove)
+  window.removeEventListener("pointerup", handleDragEnd)
+  window.removeEventListener("pointercancel", cancelDrag)
+  drag = null
+}
+
+// Swallow the click that follows a drag so it doesn't toggle selection or copy
+window.addEventListener("click", (e) => {
+  if (suppressNextClick) {
+    suppressNextClick = false
+    e.stopPropagation()
+    e.preventDefault()
+  }
+}, true)
+
+function suppressClickAfterDrag() {
+  suppressNextClick = true
+  // Clear it if no click follows (e.g. released over another row), so later clicks still work
+  setTimeout(() => { suppressNextClick = false }, 0)
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && drag && drag.active) {
+    e.preventDefault()
+    cancelDrag()
+  }
+})
 
 // ============ Ctrl/Cmd + A ============
 window.addEventListener("keydown", (e) => {

@@ -20,6 +20,7 @@ Linkest is a powerful Chrome extension designed to streamline link management an
 - **Multi-Select**: Click index numbers to select individual items
 - **Range Selection**: Hold Shift and click to select multiple items at once
 - **Select All**: Use Ctrl/Cmd + A to select or deselect all items
+- **Drag to Reorder**: Drag an item's index number to move it; selected items move together, and Esc cancels
 - **Quick Copy**: Click any item to copy it to clipboard, or use the copy button for multiple selections
 - **Smart Delete**: Delete selected items or the top item if none selected
 - **Position Insertion**: Insert items at specific positions using "N. text" format
@@ -104,7 +105,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [ ] Export/import functionality
 - [ ] Custom keyboard shortcuts
 - [ ] Search/filter saved items
-- [ ] Drag-and-drop reordering
+- [x] Drag-and-drop reordering
 
 ---
 
