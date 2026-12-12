@@ -6,13 +6,13 @@
 [![Latest Release](https://img.shields.io/github/v/release/AbdulDevHub/Linkest?style=for-the-badge)](https://github.com/AbdulDevHub/Linkest/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
-**Contents** | <a href="#-features"><kbd>✨ Features</kbd></a> <a href="#-installation"><kbd>📦 Install</kbd></a> <a href="#️-keyboard-shortcuts"><kbd>⌨️ Shortcuts</kbd></a> <a href="#-roadmap"><kbd>🔮 Roadmap</kbd></a> <a href="#-development"><kbd>🚀 Development</kbd></a> <a href="#-project-structure"><kbd>📁 Structure</kbd></a>
-
 ---
 
 ## 🧭 Project Overview
 
 Linkest is a Chrome extension for managing links and notes directly in your browser. Save URLs, organize text snippets, and get back to everything from one popup with advanced selection controls and one-click actions.
+
+**Contents** | <a href="#-features"><kbd>✨ Features</kbd></a> <a href="#-installation"><kbd>📦 Install</kbd></a> <a href="#️-keyboard-shortcuts"><kbd>⌨️ Shortcuts</kbd></a> <a href="#-roadmap"><kbd>🔮 Roadmap</kbd></a> <a href="#-development"><kbd>🚀 Development</kbd></a> <a href="#-project-structure"><kbd>📁 Structure</kbd></a>
 
 ---
 
