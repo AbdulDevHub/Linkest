@@ -1,112 +1,129 @@
-# Linkest Extension
+# 🔗 Linkest: One-Click Link and Note Saving for Chrome
 
-<img height="400" src="Screenshot.png" alt="Linkest Extension Screenshot">
+<img src="og-image.png" alt="Linkest Chrome extension popup with a list of saved links and notes" width="100%">
 
-## Overview
+[![Download](https://img.shields.io/badge/download-extension-1abc9c?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/AbdulDevHub/Linkest/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/AbdulDevHub/Linkest?style=for-the-badge)](https://github.com/AbdulDevHub/Linkest/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
-Linkest is a powerful Chrome extension designed to streamline link management and note-taking directly in your browser. Save URLs, organize text snippets, and access everything with an intuitive interface featuring advanced selection controls and one-click actions.
+**Contents** | <a href="#-features"><kbd>✨ Features</kbd></a> <a href="#-installation"><kbd>📦 Install</kbd></a> <a href="#️-keyboard-shortcuts"><kbd>⌨️ Shortcuts</kbd></a> <a href="#-roadmap"><kbd>🔮 Roadmap</kbd></a> <a href="#-development"><kbd>🚀 Development</kbd></a> <a href="#-project-structure"><kbd>📁 Structure</kbd></a>
+
+---
+
+## 🧭 Project Overview
+
+Linkest is a Chrome extension for managing links and notes directly in your browser. Save URLs, organize text snippets, and get back to everything from one popup with advanced selection controls and one-click actions.
+
+---
 
 ## ✨ Features
 
-### Core Functionality
+### Saving
 
 - **Quick Save Input**: Save any text or URL instantly with the input field
 - **One-Click Tab Saving**: Capture your current tab's URL with a single click
-- **Smart URL Detection**: Automatically detects URLs vs. plain text and handles them appropriately
-- **Google Search Integration**: Non-URL text automatically opens as a Google search
+- **Smart URL Detection**: Tells URLs and plain text apart and handles each appropriately
+- **Google Search Integration**: Non-URL text opens as a Google search
+- **Persistent Storage**: All saved items stay in your browser
 
-### Advanced Selection & Management
+### Selecting and Managing
 
 - **Multi-Select**: Click index numbers to select individual items
 - **Range Selection**: Hold Shift and click to select multiple items at once
-- **Select All**: Use Ctrl/Cmd + A to select or deselect all items
 - **Drag to Reorder**: Drag an item's index number to move it; selected items move together, and Esc cancels
 - **Quick Copy**: Click any item to copy it to clipboard, or use the copy button for multiple selections
 - **Smart Delete**: Delete selected items or the top item if none selected
 - **Position Insertion**: Insert items at specific positions using "N. text" format
 
-### Additional Tools
+### Opening
 
 - **Batch Link Opening**: Open selected links (or the first item) in new tabs
 - **Local File Browser**: Open local files directly in your browser via the 📁 button
-- **Persistent Storage**: All saved items persist using localStorage
-- **Keyboard Shortcuts**:
-  - `Enter` to save input
-  - `Delete` key to remove items (when input is empty)
-  - `Ctrl/Cmd + Click` on links to open in new tab
-  - `Ctrl/Cmd + A` to select/deselect all
 
-## 🎨 User Interface
+### Interface
 
-- **Dark Theme**: Easy on the eyes with a modern dark color scheme
+- **Dark Theme**: A modern dark color scheme that is easy on the eyes
 - **Visual Selection Feedback**: Selected items are highlighted with teal accents
-- **Numbered Index Buttons**: Quick access to select and manage individual items
-- **Responsive Design**: Optimized layout with smooth wave effects on interactions
-
-## 🚀 Setup
-
-To install and use this extension locally:
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/AbdulDevHub/Linkest.git
-   cd Linkest
-   ```
-
-2. **Load in Chrome**
-   - Open Chrome and navigate to `chrome://extensions/`
-   - Enable **Developer mode** (toggle in upper-right corner)
-   - Click **Load unpacked**
-   - Select the project directory
-
-3. **Start using Linkest!**
-   - Click the extension icon in your toolbar
-   - Begin saving links and text
-
-## 📁 Project Structure
-
-```
-Linkest/
-├── index.html          # Main extension popup
-├── manifest.json       # Extension configuration
-├── styles/
-│   ├── index.css      # Main styles with CSS variables
-│   └── effects.css    # Wave animation effects
-├── scripts/
-│   ├── index.js       # Core functionality
-│   └── materialize.js # UI effects library
-└── Screenshot.png     # Extension preview
-```
-
-## 🛠️ Technical Details
-
-- **Storage**: Uses Chrome's localStorage API for data persistence
-- **Modern JavaScript**: ES6+ features including async/await, arrow functions, and destructuring
-- **CSS Variables**: Centralized theming for easy customization
 - **Accessibility**: ARIA labels and keyboard navigation support
 
-## 🤝 Contributing
+---
 
-This is a personal project, but suggestions and improvements are welcome!
+## 📦 Installation
 
-- **Found a bug?** Open an issue with details
-- **Have an idea?** Share it in the issues section
-- **Want to contribute?** Fork the repo and submit a pull request
+1. Download `linkest-extension.zip` from the [latest release](https://github.com/AbdulDevHub/Linkest/releases/latest) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode** (top-right corner).
+3. Click **Load unpacked** and pick the unzipped folder.
+4. Click the Linkest icon in your toolbar and start saving.
 
-## 📄 License
+---
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## ⌨️ Keyboard Shortcuts
 
-## 🔮 Future Enhancements
+| Shortcut | Action |
+|---|---|
+| `Enter` | Save the input |
+| `Delete` | Remove items (when the input is empty) |
+| `Ctrl/Cmd + A` | Select or deselect all items |
+| `Ctrl/Cmd + Click` | Open a link in a new tab |
+| `Shift + Click` | Select a range of items |
+| `Esc` | Cancel a drag |
 
+---
+
+## 🔮 Roadmap
+
+- [x] Drag-and-drop reordering
 - [ ] Cloud sync across devices
 - [ ] Tag/category system for organization
 - [ ] Export/import functionality
 - [ ] Custom keyboard shortcuts
 - [ ] Search/filter saved items
-- [x] Drag-and-drop reordering
 
 ---
 
-**Made with 💚 for productivity enthusiasts**
+## 🚀 Development
+
+There is no build step. Clone the repository, then load the folder as an unpacked extension (steps 2 and 3 of [Installation](#-installation)):
+
+```bash
+git clone https://github.com/AbdulDevHub/Linkest.git
+```
+
+### Tech Stack
+
+- **Extension**: Chrome Manifest V3
+- **Code**: Vanilla JavaScript (ES6+), HTML and CSS, with CSS variables for theming
+- **Storage**: The browser's `localStorage`
+- **AI Tooling**: Claude Code
+
+---
+
+## 📁 Project Structure
+
+```text
+Linkest/
+├── index.html          # Main extension popup
+├── manifest.json       # Extension configuration
+├── styles/
+│   ├── index.css       # Main styles with CSS variables
+│   └── effects.css     # Wave animation effects
+└── scripts/
+    ├── index.js        # Core functionality
+    └── materialize.js  # UI effects library
+```
+
+---
+
+## 🤝 Contributing
+
+This is a personal project, but suggestions and improvements are welcome!
+
+- **Found a bug?** [Open an issue](https://github.com/AbdulDevHub/Linkest/issues) with details
+- **Have an idea?** Share it in the issues section
+- **Want to contribute?** Fork the repo and submit a pull request
+
+---
+
+## 📄 License
+
+Linkest is released under the [MIT License](LICENSE).
