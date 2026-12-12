@@ -50,8 +50,8 @@ To install and use this extension locally:
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/yourusername/linkest-extension.git
-   cd linkest-extension
+   git clone https://github.com/AbdulDevHub/Linkest.git
+   cd Linkest
    ```
 
 2. **Load in Chrome**
@@ -67,7 +67,7 @@ To install and use this extension locally:
 ## 📁 Project Structure
 
 ```
-linkest-extension/
+Linkest/
 ├── index.html          # Main extension popup
 ├── manifest.json       # Extension configuration
 ├── styles/
