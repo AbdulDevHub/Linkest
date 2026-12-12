@@ -1,10 +1,10 @@
 # 🔗 Linkest: One-Click Link and Note Saving for Chrome
 
-<img src="og-image.png" alt="Linkest Chrome extension popup with a list of saved links and notes" width="100%">
+<img src=".github/readme-header.webp" alt="Linkest Chrome extension popup with a list of saved links and notes" width="100%">
 
-[![Download](https://img.shields.io/badge/download-extension-1abc9c?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/AbdulDevHub/Linkest/releases/latest)
-[![Latest Release](https://img.shields.io/github/v/release/AbdulDevHub/Linkest?style=for-the-badge)](https://github.com/AbdulDevHub/Linkest/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/download-extension.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=googlechrome"><img src="https://shieldcn.dev/badge/download-extension.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=googlechrome" alt="Download"></picture>](https://github.com/AbdulDevHub/Linkest/releases/latest)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/AbdulDevHub/Linkest/release.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=ri:LuTag"><img src="https://shieldcn.dev/github/AbdulDevHub/Linkest/release.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=ri:LuTag" alt="Latest Release"></picture>](https://github.com/AbdulDevHub/Linkest/releases)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/license-MIT.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=ri:LuScale"><img src="https://shieldcn.dev/badge/license-MIT.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=ri:LuScale" alt="License: MIT"></picture>](LICENSE)
 
 ---
 
